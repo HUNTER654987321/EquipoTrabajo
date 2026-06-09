@@ -1,8 +1,8 @@
-"""crear tabla tareas
+"""crear tablas
 
-Revision ID: 851f0093e713
+Revision ID: 5eb383991ec4
 Revises: 
-Create Date: 2026-05-26 13:02:50.156584
+Create Date: 2026-06-09 17:39:38.624757
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '851f0093e713'
+revision = '5eb383991ec4'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -22,6 +22,7 @@ def upgrade():
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('nombre', sa.String(), nullable=False),
     sa.Column('email', sa.String(), nullable=False),
+    sa.Column('password', sa.String(length=200), nullable=True),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_table('tareas',

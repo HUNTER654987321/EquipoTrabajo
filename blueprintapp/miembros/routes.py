@@ -1,13 +1,13 @@
 # Librerias a usar en el modulo
 from flask import request,render_template,redirect,url_for,Blueprint
-
+from flask_login import login_required
 # Referencia a la base de datos
 from blueprintapp.app import db
 # Modelos con los que interactura el modulo
 from blueprintapp.miembros.models import Miembro
 
 bp_miembro = Blueprint('bp_miembro',__name__,template_folder='templates')
-
+@login_required
 @bp_miembro.route("/")
 def index():
     miembros = Miembro.query.all()
@@ -37,7 +37,7 @@ def editar(id):
         miembro.email = request.form.get('email')
         db.session.commit()
         return redirect(url_for('bp_miembro.index'))
-    return render_template('miembros/editar.html', miembro=miembro)
+    return render_template('miembro/editar.html', miembro=miembro)
 
 # 🔹 Nueva ruta: Eliminar miembro
 @bp_miembro.route("/eliminar/<int:id>", methods=['POST'])
